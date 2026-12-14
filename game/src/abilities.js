@@ -4,6 +4,11 @@ import { coverBonusAt, manhattan, terrainAt, TERRAIN, isWalkable } from './board
 
 export const BASE_HIT = 85;
 export const EMBER_BURN = 2;
+// Named ability tuning (values unchanged): Kindle heal per keeper, Hook &
+// Drag pull distance, and the immediate burn for landing in the chasm.
+export const KINDLE_HEAL = 5;
+export const HOOK_DRAG_TILES = 2;
+export const EMBER_LANDING_BURN = 4;
 
 // What the big preview box shows for attacker -> target.
 export function previewAttack(attacker, target, opts = {}) {
@@ -64,10 +69,10 @@ export function resolveAttack(state, attacker, target, opts = {}) {
 
 // Knight: Kindle — heal self and adjacent allies.
 export function kindleLanterns(state, knight) {
-  let total = healUnit(state, knight, 5);
+  let total = healUnit(state, knight, KINDLE_HEAL);
   for (const u of state.units) {
     if (u.alive && u.side === 'player' && u !== knight && manhattan(knight, u) === 1) {
-      total += healUnit(state, u, 5);
+      total += healUnit(state, u, KINDLE_HEAL);
     }
   }
   addFloater(state, knight.col, knight.row, 'KINDLE ✦', '#ffd166');
@@ -96,7 +101,7 @@ export function throwCrossFlask(state, alchemist, col, row) {
 // Landing in the ember chasm burns it immediately; that is the combo.
 export function hookAndDrag(state, warden, target) {
   const from = { col: target.col, row: target.row };
-  for (let step = 0; step < 2; step += 1) {
+  for (let step = 0; step < HOOK_DRAG_TILES; step += 1) {
     const dc = Math.sign(warden.col - target.col);
     const dr = Math.sign(warden.row - target.row);
     const options = Math.abs(warden.col - target.col) >= Math.abs(warden.row - target.row)
@@ -117,9 +122,9 @@ export function hookAndDrag(state, warden, target) {
   addFloater(state, target.col, target.row, 'DRAGGED!', '#f15bb5');
   logLine(state, `Warden drags ${target.def.short} from (${from.col},${from.row}) to (${target.col},${target.row}).`);
   if (landed === TERRAIN.EMBER) {
-    damageUnit(state, target, 4, 'ember chasm');
-    addFloater(state, target.col, target.row, 'EMBER BURN -4', '#ffb347');
-    logLine(state, `${target.def.short} lands in the ember chasm (-4).`);
+    damageUnit(state, target, EMBER_LANDING_BURN, 'ember chasm');
+    addFloater(state, target.col, target.row, `EMBER BURN -${EMBER_LANDING_BURN}`, '#ffb347');
+    logLine(state, `${target.def.short} lands in the ember chasm (-${EMBER_LANDING_BURN}).`);
   }
   return { from, to: { col: target.col, row: target.row }, landed };
 }

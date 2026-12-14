@@ -1,5 +1,7 @@
 # EMBERLINE — Hold the Last Bridge
 
+![make.fun](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600.svg)
+
 A complete turn-based tactics game in the browser: four lantern-keepers hold a
 diagonal stone bridge over an ember chasm against three waves of ash golems.
 Every keeper who falls puts out a lantern in the HUD. Survive 8 rounds — or
