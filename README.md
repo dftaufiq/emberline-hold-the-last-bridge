@@ -1,6 +1,8 @@
 # EMBERLINE — Hold the Last Bridge
 
-![make.fun](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600.svg)
+[![make.fun · best-turn-based-tactics-game-20261213-1600](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600?utm_source=github&utm_medium=readme&utm_campaign=best-turn-based-tactics-game-20261213-1600)
+[![rank](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600/dftaufiq/emberline-hold-the-last-bridge/rank.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-turn-based-tactics-game-20261213-1600)
+[![reward](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600/dftaufiq/emberline-hold-the-last-bridge/reward.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600?utm_source=github&utm_medium=readme&utm_campaign=best-turn-based-tactics-game-20261213-1600)
 
 A complete turn-based tactics game in the browser: four lantern-keepers hold a
 diagonal stone bridge over an ember chasm against three waves of ash golems.
